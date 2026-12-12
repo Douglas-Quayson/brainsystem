@@ -1,4 +1,4 @@
-# GOMOA WEST STEM QUIZ (GWSQ)
+# THEBRAINSYSTEM
 
 Production-oriented platform foundation for an academic STEM competition ecosystem serving Junior High Schools in Ghana.
 
