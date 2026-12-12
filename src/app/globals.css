@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #071f3d;
+  --royal: #165dff;
+  --gold: #f4b400;
+  --slate: #1e293b;
+  --mist: #f4f7fb;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #fff; color: var(--slate); font-family: var(--font-montserrat), Arial, sans-serif; }
+button, input { font: inherit; }
+
+::selection { background: #f4b400; color: #071f3d; }
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.news-card img, .school-card img { transition: transform .45s ease; }
+.news-card:hover img, .school-card:hover img { transform: scale(1.025); }

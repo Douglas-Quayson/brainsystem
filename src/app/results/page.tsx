@@ -1,0 +1,18 @@
+import { CalendarDays, Medal, ShieldCheck, Trophy } from "lucide-react";
+
+const standings=[
+  [1,"Westfield JHS — Demo",245,"Gold"],
+  [2,"Central Academy JHS — Demo",228,"Silver"],
+  [3,"Evergreen JHS — Demo",216,"Bronze"],
+];
+
+export default function ResultsPage(){
+  return <main className="min-h-screen bg-mist"><header className="border-b border-slate-200 bg-white"><div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-5"><a href="/" className="flex items-center gap-3"><div className="grid h-11 w-11 place-items-center rounded-full bg-navy text-gold"><Trophy size={22}/></div><div><p className="font-black text-navy">BRAIN</p><p className="text-[10px] font-bold tracking-[0.2em] text-royal">SYSTEM</p></div></a><span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-black text-royal">DEMO ARCHIVE</span></div></header>
+
+  <div className="mx-auto max-w-6xl px-5 py-10"><div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"><div><p className="text-xs font-black uppercase tracking-widest text-royal">Verified results</p><h1 className="mt-2 text-3xl font-black text-navy">Competition archive</h1><p className="mt-2 flex items-center gap-2 text-sm text-slate-500"><CalendarDays size={15}/>2026 edition · Demonstration data</p></div><span className="flex h-10 items-center gap-2 rounded-md border border-green-200 bg-green-50 px-4 text-xs font-black text-green-700"><ShieldCheck size={15}/>Not officially published</span></div>
+
+  <section className="mt-8 grid gap-4 lg:grid-cols-3"><div className="relative min-h-44 overflow-hidden rounded-xl border border-gold/30 bg-navy p-6 text-white"><img src="https://images.unsplash.com/photo-1560785496-3c9d27877182?auto=format&fit=crop&w=900&q=85" alt="Students celebrating an academic achievement" className="absolute inset-0 h-full w-full object-cover opacity-30"/><div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(7,31,61,.92),rgba(22,93,255,.72))]"/><div className="relative"><Medal className="text-gold"/><p className="mt-5 text-xs font-bold uppercase tracking-widest text-blue-100">Sample champion</p><p className="mt-2 text-xl font-black">Westfield JHS — Demo</p></div></div><div className="rounded-xl border border-slate-200 bg-white p-6"><p className="text-xs font-bold uppercase tracking-widest text-slate-400">Stage</p><p className="mt-3 text-xl font-black text-navy">Semi-Finals</p></div><div className="rounded-xl border border-slate-200 bg-white p-6"><p className="text-xs font-bold uppercase tracking-widest text-slate-400">Status</p><p className="mt-3 text-xl font-black text-navy">Awaiting verification</p></div></section>
+
+  <section className="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-white"><div className="grid grid-cols-[60px_1fr_100px] border-b border-slate-200 bg-slate-50 px-5 py-3 text-xs font-black uppercase tracking-widest text-slate-500"><span>Rank</span><span>School</span><span>Points</span></div>{standings.map(([rank,name,points,award])=>{const [rankValue,nameValue,pointsValue,awardValue]=[rank,name,points,award];return <div key={nameValue as string} className="grid grid-cols-[60px_1fr_100px] items-center border-b border-slate-100 px-5 py-5 last:border-0"><div className={`grid h-9 w-9 place-items-center rounded-full text-sm font-black ${rankValue===1?"bg-gold text-navy":rankValue===2?"bg-slate-200 text-navy":"bg-orange-100 text-orange-700"}`}>{rankValue as number}</div><div><p className="text-sm font-black text-navy">{nameValue as string}</p><p className="mt-1 text-xs text-slate-500">{awardValue as string} · Demonstration award</p></div><p className="text-xl font-black text-navy">{pointsValue as number}</p></div>})}</section>
+  </div></main>;
+}
